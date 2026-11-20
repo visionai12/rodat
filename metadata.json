@@ -1,0 +1,6 @@
+{
+  "name": "RodaTaxi",
+  "description": "Servei de taxi privat a Barcelona i L'Hospitalet de Llobregat amb atenció directa 24/7 i reserves per WhatsApp i trucada.",
+  "requestFramePermissions": ["geolocation"],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
