@@ -17,6 +17,7 @@ import { AirportSeoPage } from './pages/AirportSeoPage';
 import { BarriosHubPage } from './pages/BarriosHubPage';
 import { BarrioDetailPage } from './pages/BarrioDetailPage';
 import { TarifasSeoPage } from './pages/TarifasSeoPage';
+import { NotFoundPage } from './pages/NotFoundPage';
 import { FinalCta } from './components/FinalCta';
 import { Footer } from './components/Footer';
 import { MobileActionBar } from './components/MobileActionBar';
@@ -34,7 +35,8 @@ export type AppPage =
   | 'barrio-detail'
   | 'tarifas'
   | 'robots'
-  | 'sitemap';
+  | 'sitemap'
+  | 'notfound';
 
 interface RouteState {
   page: AppPage;
@@ -128,7 +130,18 @@ const parseCurrentRoute = (pathname: string, hash: string): RouteState => {
     return { page: 'booking', target: null };
   }
 
-  return { page: 'home', target: null };
+  // 8. Home: only the root, the language roots (/es, /en, ...) and index.html are valid.
+  //    Any other path is an unknown URL and renders the custom 404 page.
+  if (
+    path === '' ||
+    path === '/' ||
+    path === '/index.html' ||
+    /^\/(es|en|fr|de|it|ca)\/?$/.test(path)
+  ) {
+    return { page: 'home', target: null };
+  }
+
+  return { page: 'notfound', target: null };
 };
 
 export const buildSitemapXml = (posts: typeof blogPosts): string => {
@@ -370,6 +383,26 @@ export default function App() {
         });
       }
     };
+
+    // Unknown URLs must not be indexed; every other route restores the default robots policy.
+    const robotsMeta = document.querySelector('meta[name="robots"]');
+    if (robotsMeta) {
+      robotsMeta.setAttribute(
+        'content',
+        currentPage === 'notfound'
+          ? 'noindex, follow'
+          : 'index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1'
+      );
+    }
+
+    if (currentPage === 'notfound') {
+      updatePageMeta(
+        '404 | Pàgina no trobada | RodaTaxi Barcelona',
+        "La pàgina que busques no existeix. Torna a l'inici de RodaTaxi i reserva el teu taxi a Barcelona i L'Hospitalet 24h.",
+        location.pathname
+      );
+      return;
+    }
 
     if (currentPage === 'robots') {
       updatePageMeta(
@@ -679,6 +712,8 @@ export default function App() {
       {currentPage === 'tarifas' && (
         <TarifasSeoPage t={t} onNavigate={handleNavigate} />
       )}
+
+      {currentPage === 'notfound' && <NotFoundPage onNavigate={handleNavigate} />}
 
       {currentPage === 'robots' && (
         <main id="robots-content" className="flex-1 bg-[#121316] text-[#e3e2e6] p-6 sm:p-12 font-mono">
