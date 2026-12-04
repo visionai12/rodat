@@ -39,6 +39,7 @@ export const Logo: React.FC<LogoProps> = ({
         alt="RodaTaxi Logo"
         className={`${imgHeights[size]} w-auto object-contain shrink-0 group-hover:scale-105 transition-transform duration-200`}
         referrerPolicy="no-referrer"
+        decoding="async"
       />
 
       <div className="flex flex-col">
