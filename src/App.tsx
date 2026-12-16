@@ -552,8 +552,8 @@ export default function App() {
         description: "Taxi L'Hospitalet de Llobregat y Taxi Barcelona 24 horas. Servicio oficial de taxi en L'Hospitalet, Barcelona ciudad, Aeropuerto El Prat (T1 y T2), Sants Estación y Fira Gran Via. Reserva inmediata por WhatsApp o llamada al +34 687 71 84 47.",
       },
       en: {
-        title: "Taxi L'Hospitalet de Llobregat | Taxi Barcelona 24/7 | RodaTaxi",
-        description: "Taxi service in L'Hospitalet de Llobregat & Barcelona 24/7. Official airport transfers to Barcelona El Prat Airport (T1 & T2), Sants Train Station, and Fira Gran Via. Direct WhatsApp booking or call +34 687 71 84 47.",
+        title: "Taxi Barcelona 24h | Airport Transfers & L'Hospitalet – RodaTaxi",
+        description: "Book a reliable 24/7 taxi in Barcelona and L'Hospitalet. RodaTaxi offers airport transfers to BCN El Prat, city rides, hotel pickups and long-distance journeys. Book instantly by WhatsApp or phone!",
       },
       fr: {
         title: "Taxi L'Hospitalet de Llobregat | Taxi Barcelone 24h/24 | RodaTaxi",
